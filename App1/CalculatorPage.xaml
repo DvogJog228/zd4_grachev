@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App1.CalculatorPage"
+             Title="Кредитный калькулятор">
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+            <Frame BorderColor="Gray" BackgroundColor="#F9F9F9" CornerRadius="10" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="Параметры кредита" FontSize="Large" FontAttributes="Bold" HorizontalOptions="Center" TextColor="DarkSlateGray"/>
+
+                    <Label Text="Сумма кредита (₽):"/>
+                    <Entry x:Name="AmountEntry" Keyboard="Numeric" Placeholder="Например, 1000000"/>
+
+                    <Label Text="Срок (месяцев):"/>
+                    <Slider x:Name="TermSlider" Minimum="1" Maximum="360" Value="12"/>
+                    <Label Text="{Binding Source={x:Reference TermSlider}, Path=Value, StringFormat='{0:F0} мес.'}" HorizontalOptions="End" FontAttributes="Italic"/>
+
+                    <Label Text="Вид платежа:"/>
+                    <Picker x:Name="PaymentTypePicker" Title="Выберите вид платежа">
+                        <Picker.Items>
+                            <x:String>Аннуитетный</x:String>
+                            <x:String>Дифференцированный</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label Text="Процентная ставка: 5% годовых" FontAttributes="Bold" TextColor="DarkGreen"/>
+
+                    <Button Text="Рассчитать" BackgroundColor="DarkSlateGray" TextColor="White" Clicked="OnCalculateClicked"/>
+
+                    <BoxView Color="Gray" HeightRequest="2" Margin="0,10,0,10"/>
+
+                    <Label x:Name="MonthlyPaymentLabel" Text="Ежемесячный платеж: ..." IsVisible="False" FontSize="Medium" TextColor="Blue"/>
+                    <Label x:Name="TotalAmountLabel" Text="Общая сумма: ..." FontSize="Medium"/>
+                    <Label x:Name="OverpaymentLabel" Text="Переплата: ..." FontSize="Medium" TextColor="Red"/>
+                </StackLayout>
+            </Frame>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

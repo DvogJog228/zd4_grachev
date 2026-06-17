@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App1.ExchangeRatesPage"
+             Title="Курсы валют">
+    <StackLayout Padding="20" Spacing="15">
+        <Frame BorderColor="Gray" BackgroundColor="#F0F8FF" CornerRadius="10" HasShadow="True">
+            <StackLayout Spacing="15">
+                <Label Text="Курсы валют" FontSize="Large" FontAttributes="Bold" HorizontalOptions="Center" TextColor="DarkSlateGray"/>
+
+                <Label Text="Центробанк РФ" FontAttributes="Bold"/>
+
+                <Label Text="Текущая дата:" FontSize="Small" TextColor="Gray"/>
+                <!--DatePicker с форматом длинной даты, как в примере -->
+                <DatePicker x:Name="RateDatePicker" Format="D" Date="05/29/2023" TextColor="DarkBlue"/>
+                <BoxView Color="DarkSlateGray" HeightRequest="2" Margin="0,10,0,10"/>
+
+                <!--Жестко закодированные label, как в задании -->
+                <StackLayout Orientation="Horizontal" HorizontalOptions="Fill">
+                    <Label Text="USD" FontSize="Medium" WidthRequest="50" FontAttributes="Bold"/>
+                    <Label Text="80.000 ₽" FontSize="Medium" HorizontalOptions="EndAndExpand"/>
+                </StackLayout>
+                <StackLayout Orientation="Horizontal" HorizontalOptions="Fill">
+                    <Label Text="EUR" FontSize="Medium" WidthRequest="50" FontAttributes="Bold"/>
+                    <Label Text="86.000 ₽" FontSize="Medium" HorizontalOptions="EndAndExpand"/>
+                </StackLayout>
+            </StackLayout>
+        </Frame>
+    </StackLayout>
+</ContentPage>
